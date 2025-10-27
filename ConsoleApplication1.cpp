@@ -1,4 +1,4 @@
-﻿#include <iostream>
+#include <iostream>
 #include <vector>
 #include <string>
 #include <cmath>
@@ -28,7 +28,7 @@ int getNonNegativeInput(const string& prompt) {
         cout << prompt;
         cin >> value;
         if (cin.fail() || value < 0) {
-            cout << "Ошибка: значение не может быть отрицательным! Попробуйте снова." << endl;
+            cout << "Ошибка: значение не может быть отрицательным или символом! Попробуйте снова." << endl;
             clearInputBuffer();
         }
         else {
@@ -301,7 +301,9 @@ public:
         speed(1), accuracy(50), shields(0), maxHp(100), maxShields(0), capacity(cap) {
         x = 0; y = 0;
     }
-
+    ~Ship() {
+        cout << shipName << "уничтожен!" << endl;
+    }
     // Перегрузка оператора вывода
     friend ostream& operator<<(ostream& os, const Ship& ship) {
         os << "=== " << ship.shipName << " ===" << endl;
@@ -345,7 +347,6 @@ public:
     Point getPosition() const override { return *this; }
     int getPlayerNumber() const { return playerNumber; }
     int getWeaponCount() const { return weapons.size(); }
-
     bool addWeapon(const Weapon& w) {
         if (weapons.size() >= capacity) return false;
         weapons.push_back(w);
@@ -465,6 +466,7 @@ public:
 
         return *this;
     }
+    
 };
 
 class Space {
@@ -875,7 +877,7 @@ public:
             
             for (Ship& ship : current.getShips()) {
                 if (!ship.isAlive()) continue;
-
+                
                 // Движение корабля с проверкой ввода
                 char input;
                 bool validMove = false;
